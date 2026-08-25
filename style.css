@@ -1,0 +1,248 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #202a44, #3b2c5c, #202a44);
+    background-size: 200% 200%;
+    animation: fundoVivo 8s ease infinite;
+    padding: 10px 28px;
+    color: white;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
+}
+
+header img{
+    width: 150px;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+}
+
+body{
+    min-height: 100vh;
+    width: 100%;
+    background-color: #151827;
+}
+
+main{
+    height: calc(100vh - 80px);
+    width: 100%;
+}
+
+#jogo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 20%, #344a7a, transparent 30%),
+        radial-gradient(circle at 80% 75%, #492f70, transparent 32%),
+        #171b2b;
+    background-size: 180% 180%;
+    animation: fundoVivo 12s ease infinite;
+    overflow: hidden;
+}
+
+.placar {
+    background: linear-gradient(135deg, #58c764, #258b42);
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    animation: pulsar 2s ease-in-out infinite;
+}
+
+.circulo {
+    width: 100px;
+    height: 100px;
+
+    background: radial-gradient(circle at 30% 25%, #4b5273, #171a28 70%);
+    border: 3px solid #dbe5ff;
+    border-radius: 50%;
+
+    position: absolute;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 40px;
+    font-weight: bold;
+
+    color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 14px rgba(137, 173, 255, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.circulo:hover {
+    transform: scale(1.06);
+    border-color: #ffffff;
+    box-shadow: 0 0 24px rgba(137, 173, 255, 0.8);
+}
+
+.circulo.correto {
+    background: radial-gradient(circle at 30% 25%, #7be486, #237a37 70%);
+    border-color: #caffd1;
+    box-shadow: 0 0 24px rgba(97, 230, 123, 0.75);
+}
+
+.circulo.acertou {
+    animation: colocarNumero 0.35s ease;
+}
+
+@keyframes colocarNumero {
+    0% {
+        transform: scale(0.8);
+    }
+    70% {
+        transform: scale(1.12);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.numero-circulo {
+    pointer-events: none;
+}
+
+#numeros{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.numero {
+    width: 70px;
+    height: 70px;
+    color: white;
+
+    position:absolute;
+
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    font-size: 30px;
+    font-weight: bold;
+
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.1s;
+    pointer-events: auto;
+}
+
+
+.numero.arrastando {
+    cursor: grabbing;
+    z-index: 1000;
+    transform: scale(1.15);
+    
+}
+
+.numero:active{
+    cursor: grabbing;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    background-color: #222;
+}
+
+#mensagem {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 40px);
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #222;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    text-align: center;
+}
+
+.numero:hover {
+    transform: scale(1.12);
+    color: #8ddcff;
+}
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    animation: aparecerModal 0.25s ease;
+}
+
+.caixa-modal {
+    width: min(360px, 100%);
+    padding: 28px;
+    border-radius: 16px;
+    background-color: white;
+    color: #222;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    border: 2px solid #dce7ff;
+}
+
+.caixa-modal p {
+    margin: 12px 0 20px;
+}
+
+.fechar-modal {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 16px;
+    background-color: #4caf50;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.fechar-modal:hover {
+    transform: scale(1.05);
+    background-color: #3d9d48;
+}
+
+@keyframes fundoVivo {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulsar {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

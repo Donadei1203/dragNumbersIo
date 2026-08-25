@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag Numbers.io</title>
+    <link rel="icon" type="image/png" href="img/logoFav.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Style.css ToPPP -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <img src="img/DragNumbers.png" alt="">
+        <p class="placar">Score: <span class="Score">0</span></p>
+    </header>
+    <main>
+        <div id="jogo">
+            <div class="circulo" data-numero="1">
+                <span class="numero-circulo">1</span>
+            </div>
+            <div class="circulo" data-numero="2">
+                <span class="numero-circulo">2</span>
+            </div>
+            <div class="circulo" data-numero="3">
+                <span>3</span>
+            </div>
+            <div class="circulo" data-numero="4">
+                <span>4</span>
+            </div>
+            <div class="circulo" data-numero="5">
+                <span>5</span>
+            </div>
+
+            <div id="numeros">
+                <div class="numero" draggable="true" data-numero="1">1</div>
+                <div class="numero" draggable="true" data-numero="2">2</div>
+                <div class="numero" draggable="true" data-numero="3">3</div>
+                <div class="numero" draggable="true" data-numero="4">4</div>
+                <div class="numero" draggable="true" data-numero="5">5</div>
+            </div>
+
+            <p id="mensagem">Arraste cada número para o círculo correspondente.</p>
+        </div>
+    </main>
+    <footer></footer>
+
+    <div id="avisoFase2" class="modal" style="display: none;">
+        <div class="caixa-modal">
+            <h2>Parabéns!</h2>
+            <p>Você passou para a fase 2 e ganhou 5 pontos.</p>
+            <button class="fechar-modal">Continuar</button>
+        </div>
+    </div>
+
+    <div id="avisoNumeroErrado" class="modal" style="display: none;">
+        <div class="caixa-modal">
+            <h2>Número errado</h2>
+            <p>Esse número não pertence a esta bola. Tente novamente.</p>
+            <button class="fechar-modal">Tentar novamente</button>
+        </div>
+    </div>
+
+</body>
+<script src="script.js"></script>
+
+</html>
